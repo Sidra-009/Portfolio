@@ -1,0 +1,218 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color tokens to match AI Research Assistant design brief */
+  --background: #ffffff; /* Main background color */
+  --foreground: #4b5563; /* Main text color */
+  --card: #f9fafb; /* Background for cards */
+  --card-foreground: #4b5563; /* Text color for cards */
+  --popover: #ffffff; /* Background for popovers */
+  --popover-foreground: #4b5563; /* Text color for popovers */
+  --primary: #0891b2; /* Main action color (buttons, links) */
+  --primary-foreground: #ffffff; /* Text color for primary actions */
+  --secondary: #ec4899; /* Accent color for highlights */
+  --secondary-foreground: #ffffff; /* Text color for secondary actions */
+  --muted: #f9fafb; /* Muted background elements */
+  --muted-foreground: #4b5563; /* Muted text color */
+  --accent: #ec4899; /* Accents for UI elements */
+  --accent-foreground: #ffffff; /* Text color for accents */
+  --destructive: #be123c; /* Color for error messages */
+  --destructive-foreground: #ffffff; /* Text color for errors */
+  --border: #e5e7eb; /* Light border color for separation */
+  --input: #ffffff; /* Input field background */
+  --ring: rgba(8, 145, 178, 0.5); /* Ring color for focus states */
+  --chart-1: #0891b2; /* First chart color */
+  --chart-2: #ec4899; /* Second chart color */
+  --chart-3: #a16207; /* Third chart color */
+  --chart-4: #475569; /* Fourth chart color */
+  --chart-5: #f9fafb; /* Fifth chart color */
+  --radius: 0.5rem; /* Corner rounding for buttons and cards */
+  --sidebar: #f9fafb; /* Sidebar background */
+  --sidebar-foreground: #4b5563; /* Sidebar text color */
+  --sidebar-primary: #ffffff; /* Primary sidebar element */
+  --sidebar-primary-foreground: #4b5563; /* Sidebar primary text */
+  --sidebar-accent: #ec4899; /* Sidebar accent color */
+  --sidebar-accent-foreground: #ffffff; /* Sidebar accent text */
+  --sidebar-border: #e5e7eb; /* Sidebar border color */
+  --sidebar-ring: rgba(8, 145, 178, 0.5); /* Sidebar focus ring */
+}
+
+.dark {
+  /* Updated dark mode colors to maintain professional theme */
+  --background: #0f172a; /* Dark background */
+  --foreground: #f1f5f9; /* Light text */
+  --card: #1e293b; /* Dark card */
+  --card-foreground: #f1f5f9; /* Light card text */
+  --popover: #1e293b; /* Dark popover */
+  --popover-foreground: #f1f5f9; /* Light popover text */
+  --primary: #0891b2; /* Cyan primary */
+  --primary-foreground: #ffffff; /* White primary text */
+  --secondary: #ec4899; /* Pink secondary */
+  --secondary-foreground: #ffffff; /* White secondary text */
+  --muted: #334155; /* Dark muted */
+  --muted-foreground: #94a3b8; /* Gray muted text */
+  --accent: #ec4899; /* Pink accent */
+  --accent-foreground: #ffffff; /* White accent text */
+  --destructive: #be123c; /* Red destructive */
+  --destructive-foreground: #ffffff; /* White destructive text */
+  --border: #334155; /* Dark border */
+  --input: #1e293b; /* Dark input */
+  --ring: rgba(8, 145, 178, 0.5); /* Cyan ring */
+  --chart-1: #0891b2; /* Cyan chart */
+  --chart-2: #ec4899; /* Pink chart */
+  --chart-3: #f59e0b; /* Amber chart */
+  --chart-4: #8b5cf6; /* Violet chart */
+  --chart-5: #10b981; /* Emerald chart */
+  --sidebar: #1e293b;
+  --sidebar-foreground: #f1f5f9;
+  --sidebar-primary: #0891b2;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ec4899;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #334155;
+  --sidebar-ring: rgba(8, 145, 178, 0.5);
+}
+
+/* Added custom animations for AI platform */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(8, 145, 178, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(8, 145, 178, 0.6);
+  }
+}
+
+@keyframes data-flow {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-data-flow {
+  animation: data-flow 3s ease-in-out infinite;
+}
+
+/* Custom gradient borders for AI theme */
+.border-gradient-ai {
+  border-image: linear-gradient(135deg, #0891b2, #ec4899) 1;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar with AI theme colors */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #0891b2, #ec4899);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #0e7490, #db2777);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Adding custom font families for professional typography */
+  --font-serif: "Times New Roman", serif;
+  --font-playfair: var(--font-playfair);
+  --font-sans: "Source Sans Pro", system-ui, -apple-system, sans-serif;
+}
+
+/* Adding custom font utility classes */
+.font-playfair {
+  font-family: var(--font-playfair), serif;
+}
+
+.font-times {
+  font-family: "Times New Roman", serif;
+}
+
+.font-source-sans {
+  font-family: "Source Sans Pro", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-source-sans;
+  }
+}
